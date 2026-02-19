@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurante Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <img src="https://images.vexels.com/media/users/3/74376/raw/30aac55e27908fa4cc6aa6ab404bc81d-logotipo-tipografico-restaurante-malaga-m.jpg" class="logo" alt="Logo">
+    <h1>Restaurante</h1>
+    <h1> MALAGA</h1>
+    <p>Los mejores sabores de la ciudad y la zona sur, La Paz-Bolivia</p>
+</header>
+
+
+<section id="menu">
+    <h2>Menú</h2>
+
+   <div class="producto">
+    <img src="https://media.istockphoto.com/id/1185421185/es/foto/hamburguesa-cl%C3%A1sica-con-patatas-fritas-horizontal.jpg?s=170667a&w=0&k=20&c=zqDu4VLW9iA4PicUPFaib3xSXmOq9TtEAunRxdj37dA=" alt="Hamburguesa">
+    <h3>Hamburguesa</h3>
+    <p>25 Bs</p>
+    <button onclick="agregarProducto('Hamburguesa', 7)">Agregar</button>
+</div>
+
+
+    <div class="producto">
+        <img src="https://media.istockphoto.com/id/2023102269/es/foto/pizza-cubierta-con-albahaca-fresca-tomate-y-queso-encima-de-una-fuente-de-madera.jpg?s=612x612&w=0&k=20&c=AIgYPEdLfPu1C864eDlI42t_oedR3Evx3CzD9fE1teY=" alt="Hamburguesa">
+        <h3>Pizza</h3>
+        <p>80 bs</p>
+        <button onclick="agregarProducto('Pizza', 80)">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <img src="https://www.shutterstock.com/image-photo/lvov-ukraine18062023-can-coca-cola-260nw-2319710161.jpg" alt="Hamburguesa">
+        <h3>Gaseosa</h3>
+        <p>12 Bs</p>
+        <button onclick="agregarProducto('Gaseosa', 12)">Agregar</button>
+    </div>
+</section>
+
+<!-- CARRITO FIJO -->
+<div class="carrito">
+    <div id="lista-carrito"></div>
+
+    <div class="resumen">
+        <span id="cantidad">0 productos </span>
+        <span id="total"></span>
+    </div>
+
+    <button onclick="mostrarFormulario()">Ir a pagar </button>
+</div>
+
+<!-- FORMULARIO -->
+<!-- MODAL PEDIDO -->
+<div id="formulario" class="overlay">
+    <div class="modal-contenido">
+
+        <h2>Completa tu pedido</h2>
+
+        <label>Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre completo">
+
+        <label>Teléfono</label>
+        <input type="tel" id="telefono" placeholder="Ej: 987654321">
+
+        <label>Tipo de entrega</label>
+        <select id="entrega">
+            <option value="Delivery">Delivery</option>
+            <option value="Retiro en local">Retiro en local</option>
+        </select>
+
+        <label>Dirección (si es delivery)</label>
+        <input type="text" id="direccion" placeholder="Tu dirección">
+
+        <label>Método de pago</label>
+        <select id="pago">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Tarjeta">Tarjeta</option>
+        </select>
+
+        <label>Observaciones</label>
+        <textarea id="observaciones" placeholder="Sin cebolla, extra salsa, etc"></textarea>
+
+        <button class="btn-enviar" onclick="enviarPedido()">
+            Enviar pedido por WhatsApp
+        </button>
+
+        <button class="btn-cerrar" onclick="cerrarFormulario()">
+            Cancelar
+        </button>
+
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
